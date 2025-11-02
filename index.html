@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#ff6b35" />
+  <title>Bicol — Outdoor Paradise | School Project</title>
+  <meta name="description" content="Explore Bicol: volcanoes, whale sharks, beaches, festivals and food. Interactive school project website." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#ff6b35; --dark:#062630; --muted:#6b7b86; --glass: rgba(255,255,255,0.06);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#f8fbff 0%,#e6f5ff 100%);color:var(--dark);margin:0;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.35));box-shadow:0 6px 20px rgba(9,26,32,0.06);z-index:80}
+    .nav{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9b71);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+    nav li{font-weight:600;color:var(--muted)}
+
+    main{max-width:var(--max-width);margin:30px auto;padding:20px}
+
+    /* HERO */
+    .hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,rgba(5,25,30,0.03),rgba(255,255,255,0.2));display:grid;grid-template-columns:1fr 420px;gap:18px;padding:28px}
+    .hero-left{padding:20px}
+    .kicker{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent);font-size:13px}
+    h1{font-size:36px;margin:12px 0 6px}
+    .lead{color:var(--muted);line-height:1.45}
+
+    /* parallax image */
+    .hero-right{position:relative;border-radius:12px;overflow:hidden;min-height:260px}
+    .hero-right img{width:100%;height:100%;object-fit:cover;transform-origin:center;transition:transform 0.7s cubic-bezier(.22,.9,.25,1)}
+    .hero-right .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.2));display:flex;align-items:flex-end;padding:18px;color:white}
+
+    /* particles */
+    .particles{position:absolute;inset:0;pointer-events:none}
+    .particle{position:absolute;background:rgba(255,255,255,0.12);width:12px;height:12px;border-radius:50%;filter:blur(6px);animation:float 6s linear infinite;opacity:0.9}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-40px)}100%{transform:translateY(0)}}
+
+    /* cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .card{background:white;border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(13,30,40,0.06);transition:transform .25s ease, box-shadow .25s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(9,26,32,0.08)}
+
+    .activities-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .activity{display:flex;gap:10px;align-items:center}
+    .avatar{width:46px;height:46px;border-radius:10px;overflow:hidden;flex-shrink:0}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    /* accordion */
+    .accordion{margin-top:12px}
+    .accordion button{width:100%;text-align:left;padding:12px;border-radius:10px;border:1px solid rgba(9,26,32,0.06);background:white;font-weight:700;cursor:pointer}
+    .panel{padding:12px;margin-top:8px;border-radius:10px;background:#fbfeff;border:1px solid rgba(9,26,32,0.04)}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+
+    footer{max-width:var(--max-width);margin:30px auto;padding:16px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}h1{font-size:28px}.hero-right{min-height:220px}}
+
+    /* tiny interactions */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;border:1px dashed rgba(9,26,32,0.04);font-weight:700}
+
+    /* lightbox */
+    .lightbox {
+      position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:200;
+      opacity:0;pointer-events:none;transition:opacity .2s ease;
+    }
+    .lightbox.open{opacity:1;pointer-events:auto}
+    .lightbox img{max-width:95%;max-height:90%;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+    .lightbox .caption{color:white;margin-top:12px;text-align:center;max-width:90%}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">B</div>
+        <div>
+          <div style="font-weight:800">Bicol Explorer</div>
+          <div style="font-size:12px;color:var(--muted)">Region V • School Project</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#gallery">Activities</a></li>
+          <li><a href="#all">Culture</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <span class="kicker">Bicol — Nature & Adventure</span>
+        <h1>Mountains, Volcanoes, White-sand Beaches — Bicol Awaits</h1>
+        <p class="lead">With active volcanoes, caves, coral reefs and the world-famous whale sharks, Bicol is paradise for outdoor lovers. Explore top activities, food, festivals and practical travel tips.</p>
+
+        <div class="grid" style="margin-top:18px">
+          <div class="card">
+            <strong>Top 10 Activities</strong>
+            <div style="margin-top:8px" class="activities-list">
+              <div class="activity"><div class="avatar"><img src="https://www.moalboalecolodge.com/uploads/7/1/0/0/71000831/article-2077526-0f40eb8200000578-311-964x641_1_orig.jpg" alt="whale"></div><div><div style="font-weight:700">Whale Sharks</div><div style="font-size:13px;color:var(--muted)">Donsol, Sorsogon</div></div></div>
+              <div class="activity"><div class="avatar"><img src="https://www.holysmithereens.com/wp-content/uploads/2013/07/P1030450.jpg" alt="snorkel"></div><div><div style="font-weight:700">Snorkelling</div><div style="font-size:13px;color:var(--muted)">Caramoan islands</div></div></div>
+              <div class="activity"><div class="avatar"><img src="https://images.summitmedia-digital.com/spotph/images/2018/06/08/catanduanes-puraran-4.jpg" alt="surf"></div><div><div style="font-weight:700">Surfing</div><div style="font-size:13px;color:var(--muted)">Catanduanes</div></div></div>
+              <div class="activity"><div class="avatar"><img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Mayon_Volcano_and_the_Sleeping_Lion.jpg" alt="mayon"></div><div><div style="font-weight:700">Visit Mayon Volcano</div><div style="font-size:13px;color:var(--muted)">Legazpi, Albay</div></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Culture & Food</strong>
+            <p style="color:var(--muted);margin-top:8px">Bicol's cuisine is famously spicy and rich in coconut. Try Bicol Express, laing and pili-based treats. The region blends Spanish, Chinese and indigenous influences.</p>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Pili Nuts</span><span class="pill">Bicol Express</span><span class="pill">Laing</span></div>
+          </div>
+
+          <div class="card">
+            <strong>Top Festivals</strong>
+            <div style="margin-top:8px;color:var(--muted)">
+              <div style="font-weight:700">Tinagba Festival — Iriga (Feb)</div>
+              <div style="font-weight:700;margin-top:6px">Ibalong Festival — Legazpi (Aug)</div>
+              <div style="font-weight:700;margin-top:6px">Peñafrancia Festival — Naga (Sept)</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:14px">
+          <button onclick="scrollToSection('gallery')" style="padding:10px 14px;background:var(--accent);color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer">Explore Gallery</button>
+        </div>
+
+      </div>
+
+      <div class="hero-right" id="heroImg" aria-hidden="false">
+        <div class="particles" id="particles"></div>
+        <!-- Replace the image URL below with your own image to change hero photo -->
+        <img id="heroPhoto" src="https://upload.wikimedia.org/wikipedia/commons/1/13/Mayon_Volcano_and_the_Sleeping_Lion.jpg" alt="Mayon Volcano">
+        <div class="overlay">
+          <div>
+            <div style="font-weight:800">Mayon Volcano — Albay</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.85)">Perfect cone volcano & iconic Bicol landmark</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All you need to know -->
+    <section id="all" style="margin-top:20px;display:grid;grid-template-columns:1fr 350px;gap:18px;align-items:start">
+      <div>
+        <div class="card">
+          <h3>All you need to know about Bicol</h3>
+          <p style="color:var(--muted)">At the southernmost end of Luzon, Bicol is made up of Camarines Norte, Camarines Sur, Albay, Sorsogon, Catanduanes and Masbate. It's known for outdoor adventures, active volcanoes, islands, and rich cuisine.
+          </p>
+
+          <div class="accordion">
+            <button onclick="togglePanel(this)" aria-expanded="false">How to get there</button>
+            <div class="panel" style="display:none">
+              <p style="color:var(--muted)">Fly: 75–90 min from Manila to Legazpi, Naga or Virac. Land: ~9.5 hours by road to Legazpi from Manila. Local transport includes buses, jeepneys and tricycles.</p>
+            </div>
+          </div>
+
+          <h4 style="margin-top:12px">Top 10 things to do</h4>
+          <ol style="color:var(--muted);line-height:1.6">
+            <li>Whale Sharks — Donsol</li>
+            <li>Snorkelling around Caramoan</li>
+            <li>Surfing and lagoons on Catanduanes</li>
+            <li>ATV tour around Mayon Volcano</li>
+            <li>Explore Legazpi City</li>
+            <li>Visit Cagsawa Ruins</li>
+            <li>Quitinday Underground River</li>
+            <li>Daraga Church</li>
+            <li>Zip-line at Lignon Hill</li>
+            <li>Albay Park and Wildlife</li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>Where to stay</h4>
+          <p style="color:var(--muted)">Popular towns: Naga, Legazpi, Tabaco, Daet, Iriga, Sorsogon, Donsol and Masbate. For upscale, consider Misibis Bay Resort & Spa on Cagraray Island.</p>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4>Climate & Quick Facts</h4>
+          <p style="color:var(--muted)">Tropical climate. Average temps 27–30°C. Rainfall varies; March–May is typically the least rainy period in some areas.</p>
+          <div style="margin-top:8px">
+            <div style="font-weight:800">Legazpi City</div>
+            <div style="color:var(--muted)">Weather sample: 28°C • Cloudy</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">Sunrise 5:36am • Sunset 5:21pm</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>Getting around</h4>
+          <p style="color:var(--muted)">Short flights connect major towns. Roads are common for land travel; ferries connect islands. Hire local tours for safaris and whale shark interactions.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" style="margin-top:18px">
+      <div class="card">
+        <h3>Gallery & Photos</h3>
+        <p style="color:var(--muted)"
+        <div class="gallery" id="galleryGrid">
+          <img data-full="https://res.klook.com/image/upload/w_750%2Ch_469%2Cc_fill%2Cq_85/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/cvqclaybh3wv68t4zila.jpg" src="https://res.klook.com/image/upload/w_750%2Ch_469%2Cc_fill%2Cq_85/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/cvqclaybh3wv68t4zila.jpg" alt="Cagsawa">
+          <img data-full="https://www.holysmithereens.com/wp-content/uploads/2013/07/P1030450.jpg" src="https://www.holysmithereens.com/wp-content/uploads/2013/07/P1030450.jpg" alt="Caramoan">
+          <img data-full="https://upload.wikimedia.org/wikipedia/commons/1/13/Mayon_Volcano_and_the_Sleeping_Lion.jpg" src="https://upload.wikimedia.org/wikipedia/commons/1/13/Mayon_Volcano_and_the_Sleeping_Lion.jpg" alt="Mayon">
+          <img data-full="https://www.moalboalecolodge.com/uploads/7/1/0/0/71000831/article-2077526-0f40eb8200000578-311-964x641_1_orig.jpg" src="https://www.moalboalecolodge.com/uploads/7/1/0/0/71000831/article-2077526-0f40eb8200000578-311-964x641_1_orig.jpg" alt="Whale Shark">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <div>Made for school project • Created by Jhaiza Balbis, Nicole Perez</div>
+  </footer>
+
+  <!-- Lightbox and interactivity -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" tabindex="-1" style="display:none">
+    <div>
+      <img id="lightboxImg" src="" alt="">
+      <div class="caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------------------------
+       Particles
+       --------------------------- */
+    (function createParticles(){
+      const particlesEl = document.getElementById('particles');
+      if(!particlesEl) return;
+      const count = 12;
+      for(let i=0;i<count;i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        // random size and start position
+        const size = 6 + Math.round(Math.random()*16);
+        p.style.width = p.style.height = size + 'px';
+        p.style.left = Math.round(Math.random()*100) + '%';
+        p.style.top = Math.round(Math.random()*100) + '%';
+        p.style.opacity = (0.25 + Math.random()*0.😎.toString();
+        p.style.animationDuration = (4 + Math.random()*6) + 's';
+        p.style.transform = translateY(0);
+        particlesEl.appendChild(p);
+      }
+    })();
+
+    /* ---------------------------
+       Hero parallax (mouse / touch)
+       --------------------------- */
+    (function heroParallax(){
+      const hero = document.getElementById('heroImg');
+      const heroPhoto = document.getElementById('heroPhoto');
+      if(!hero || !heroPhoto) return;
+
+      function applyTransform(xPercent, yPercent){
+        // small tilt & zoom based on pointer
+        const rotateY = (xPercent - 50) / 30; // smaller rotation
+        const rotateX = (50 - yPercent) / 40;
+        const scale = 1 + Math.min(Math.abs(xPercent-50), Math.abs(yPercent-50)) / 800;
+        heroPhoto.style.transform = scale(${scale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg);
+      }
+
+      // mouse move (desktop)
+      hero.addEventListener('mousemove', function(e){
+        const r = hero.getBoundingClientRect();
+        const x = ( (e.clientX - r.left) / r.width ) * 100;
+        const y = ( (e.clientY - r.top) / r.height ) * 100;
+        applyTransform(x,y);
+      });
+
+      // reset on leave
+      hero.addEventListener('mouseleave', function(){
+        heroPhoto.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
+      });
+
+      // touch support (approx)
+      hero.addEventListener('touchmove', function(e){
+        const touch = e.touches[0];
+        if(!touch) return;
+        const r = hero.getBoundingClientRect();
+        const x = ( (touch.clientX - r.left) / r.width ) * 100;
+        const y = ( (touch.clientY - r.top) / r.height ) * 100;
+        applyTransform(x,y);
+      });
+      hero.addEventListener('touchend', function(){ heroPhoto.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)'; });
+    })();
+
+    /* ---------------------------
+       Accordion
+       --------------------------- */
+    function togglePanel(btn){
+      const panel = btn.nextElementSibling;
+      if(!panel) return;
+      const open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!open));
+    }
+
+    /* ---------------------------
+       Smooth scroll helper
+       --------------------------- */
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    /* ---------------------------
+       Gallery lightbox
+       --------------------------- */
+    (function galleryLightbox(){
+      const grid = document.getElementById('galleryGrid');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCaption = document.getElementById('lightboxCaption');
+
+      if(!grid || !lightbox) return;
+
+      grid.addEventListener('click', function(e){
+        const img = e.target.closest('img');
+        if(!img) return;
+        const src = img.getAttribute('data-full') || img.src;
+        lbImg.src = src;
+        lbImg.alt = img.alt || '';
+        lbCaption.textContent = img.alt || '';
+        lightbox.style.display = 'flex';
+        setTimeout(()=> lightbox.classList.add('open'), 10);
+        // focus for accessibility
+        lightbox.focus();
+      });
+
+      function closeLightbox(){
+        lightbox.classList.remove('open');
+        setTimeout(()=> { lightbox.style.display = 'none'; lbImg.src = ''; }, 180);
+      }
+
+      lightbox.addEventListener('click', function(e){
+        if(e.target === lightbox || e.target === lbImg) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    })();
+
+    /* ---------------------------
+       Defensive: ensure everything loads OK
+       --------------------------- */
+    window.addEventListener('error', function(ev){
+      // silently ignore image load failures for remote images
+      // (optionally you may add fallback behavior here)
+      // console.warn(ev.message);
+    });
+  </script>
+</body>
+</html>
